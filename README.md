@@ -10,13 +10,11 @@ Watch the gap on the left. Once the ball gets above the wall, it can hit several
 
 ## What the score hides
 
-The agent scored **399** in 34 games. When I looked at the [full test log](results/evaluation.csv), I found only four distinct scores.
+The [100 test games](results/evaluation.csv) ended with just four distinct scores. The highest score, **399**, was also the most common. The agent reached it 34 times.
 
-| Score | 297 | 360 | 386 | 399 |
-| --- | ---: | ---: | ---: | ---: |
-| Games | 18 | 20 | 28 | 34 |
+![18 games scored 297, 20 scored 360, 28 scored 386 and 34 scored 399. In a separate replay, the score stayed at 399 from decision 1,906 to 26,987.](media/test-and-replay.png)
 
-I replayed a 399-point game to see where the agent got stuck. It earned its last points at decision 1,906 and kept playing until the emulator cut it off at decision 26,987. The paddle could keep the ball in play for a long time without clearing the remaining bricks. That’s the behavior I’d investigate next.
+The video shows the first 7% of a [separate replay](results/replay-11045.json). By then the agent had already scored all 399 points. It kept the ball in play for another 25,081 decisions after its last point, until the emulator stopped the game. I’d look next at where the ball hits the paddle and how that affects its chances of reaching the remaining bricks.
 
 ## Try the checkpoint
 
@@ -55,6 +53,32 @@ I changed how the agent values its next move. In DQN the target network both pic
 I kept the first model. The second run ended games much sooner and collected about one sixth as much experience. With one run per method and unequal numbers of decisions, I can’t isolate the effect of the update rule. For another comparison, I’d fix the number of decisions and repeat each run with several seeds.
 
 [Training commands, settings and evaluation details](results/README.md)
+
+<details>
+<summary><strong>Project tree</strong></summary>
+
+```text
+breakout-dqn/
+├── breakout/
+│   ├── env.py              Gymnasium setup and frame processing
+│   ├── model.py            Convolutional Q-network
+│   ├── train.py            Replay buffer, DQN and Double DQN updates
+│   └── evaluate.py         Play games with saved weights
+├── models/breakout.pt      Trained DQN weights
+├── results/
+│   ├── README.md           Settings and reproduction steps
+│   ├── training.csv        Clipped rewards for 10,000 games
+│   ├── evaluation.csv      Full scores for 100 test games
+│   └── replay-11045.json   Score changes in the recorded game
+├── media/                  Gameplay video, preview and plots
+├── tools/
+│   ├── plot.py             Rebuild both figures
+│   └── preview.py          Render the gameplay preview
+├── tests/test_breakout.py
+└── requirements.txt
+```
+
+</details>
 
 ---
 
