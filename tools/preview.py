@@ -40,22 +40,30 @@ def main():
                                      weights_only=True))
     env = Breakout(seed=11045)
     frames = []
+    score = 0
     try:
         env.reset_life()
         state = env.reset_life()
         ale = env.env.unwrapped.ale
         names = env.env.unwrapped.get_action_meanings()
-        for step in range(1160):
+        for step in range(1950):
             action = model.act(state)
-            if step >= 950:
-                frames.append(draw(ale.getScreenRGB(), state, names[action]))
-            state, _, terminal, truncated = env.step(action)
-            if terminal or truncated:
-                raise RuntimeError("This replay ended before the selected rally.")
+            # Show every other decision at 15 fps for a double-speed preview.
+            if step >= 950 and step % 2 == 0:
+                frame = draw(ale.getScreenRGB(), state, names[action])
+                frames.append(frame.convert("P", palette=Image.Palette.ADAPTIVE))
+            state, reward, terminal, truncated = env.step(action)
+            score += reward
+            if truncated or env.game_over:
+                raise RuntimeError("The replay ended before the selected clip finished.")
+            if terminal:
+                state = env.reset_life()
     finally:
         env.close()
-    # Four emulator frames per decision at approximately 60 Hz.
-    delays = [70, 60, 70] * (len(frames) // 3)
+    if score != 399:
+        raise RuntimeError(f"Expected the 399-point replay, got {score:g}.")
+    delays = [60 if i % 3 == 1 else 70 for i in range(len(frames))]
+    delays[-1] = 2000  # Hold the final score before looping.
     frames[0].save(Path("media/decisions.gif"), save_all=True, append_images=frames[1:],
                    loop=0, duration=delays, optimize=True)
 

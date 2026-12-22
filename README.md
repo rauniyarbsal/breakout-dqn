@@ -4,7 +4,7 @@ My agent averaged **369.2 points over 100 test games** of Atari Breakout. It lea
 
 [![A Breakout rally alongside the four grayscale frames sent to the network and its chosen action](media/decisions.gif)](https://raw.githubusercontent.com/rauniyarbsal/breakout-dqn/main/media/breakout-399.mp4)
 
-**[Watch the run to 399 points (2 min 10 sec, MP4)](https://raw.githubusercontent.com/rauniyarbsal/breakout-dqn/main/media/breakout-399.mp4)** · Recorded locally with the [trained weights](models/breakout.pt) and seed 11045.
+The preview follows the score from **85 to 399** at 2× speed. [Watch from the start at normal speed (2 min 10 sec, MP4)](https://raw.githubusercontent.com/rauniyarbsal/breakout-dqn/main/media/breakout-399.mp4). I recorded this replay locally using the [trained weights](models/breakout.pt) and seed 11045.
 
 Watch the gap on the left. Once the ball gets above the wall, it can hit several bricks before the paddle needs to touch it again. The four images on the right show exactly what the network saw before each move. `NOOP` means the agent leaves the paddle in place.
 
@@ -58,4 +58,4 @@ I kept the first model. The second run ended games much sooner and collected abo
 
 ---
 
-I built the agent and CNN for CS654 at San Diego State University. This repository packages that work with a standalone runner for the [Arcade Learning Environment](https://github.com/Farama-Foundation/Arcade-Learning-Environment). The original course harness produced the reported scores.
+I developed this project as part of my graduate coursework in reinforcement learning at San Diego State University. I trained and evaluated the agent on the SDSU GPU cluster using PyTorch and Gymnasium.

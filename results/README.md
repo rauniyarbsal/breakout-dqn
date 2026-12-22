@@ -43,6 +43,6 @@ python -m tools.preview
 python -m unittest discover -s tests
 ```
 
-The plot script recalculates all rolling means from individual rewards. The preview script replays decisions 950 through 1,159 with seed 11045. It pairs the emulator’s RGB screen with the four frames used to choose each action. The agent sees only the grayscale stack. The MP4 shows the first 1,950 decisions at 15 decisions per second, ending shortly after the score reaches 399. It omits the rest of the rally, during which the score stayed flat.
+The plot script recalculates all rolling means from individual rewards. The preview script uses seed 11045, skips the first 950 decisions and shows every other decision through the 399-point finish of the clip. It pairs the emulator’s RGB screen with the four frames used to choose each action. The agent sees only the grayscale stack. The MP4 shows the first 1,950 decisions at 15 decisions per second, ending shortly after the score reaches 399. It omits the rest of the rally, during which the score stayed flat.
 
 The two update rules follow [Mnih et al., 2015](https://doi.org/10.1038/nature14236) and [van Hasselt, Guez and Silver, 2016](https://arxiv.org/abs/1509.06461).
